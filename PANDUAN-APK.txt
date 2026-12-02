@@ -1,0 +1,45 @@
+PANDUAN SCANNER LJK
+===================
+
+Alamat aplikasi : https://irvanza99.github.io/scanner-ljk/
+Repository      : github.com/irvanza99/scanner-ljk
+
+DUA MODE
+- Manual       : scan -> nilai langsung tampil + bunyi -> guru mencatat ->
+                 tekan "Selanjutnya". Cukup isi kunci jawaban.
+- Terintegrasi : nilai masuk ke data siswa (nomor peserta, kelas, nama).
+                 Data diambil dari data total admin (Google Spreadsheet)
+                 atau diunggah sendiri oleh guru.
+
+Arti bunyi:
+- 2 nada naik   : berhasil, tidak ada yang perlu dicek
+- 3 nada        : berhasil, tapi ada yang perlu dicek (ganda / tipis / nomor)
+- dengung rendah: bingkai LJK tidak ditemukan, ulangi foto
+
+
+A. DATA SISWA TOTAL (khusus admin)
+1. Google Spreadsheet: satu versi data = satu sheet.
+   Kolom: Nomor Peserta | Kelas | Nama  (Nomor Peserta berformat Teks biasa).
+2. Tab VERSI diisi otomatis lewat menu "Scanner LJK" (Apps Script).
+3. Bagikan > Akses umum > "Siapa saja yang memiliki link" > Pelihat.
+4. Link spreadsheet diatur di config.json pada repository scanner-ljk:
+       { "sheet": "https://docs.google.com/spreadsheets/d/xxxx/edit" }
+
+
+B. MEMBUAT APK (PWABuilder)
+1. Buka https://www.pwabuilder.com, masukkan https://irvanza99.github.io/scanner-ljk/
+2. Package for stores > Android > Generate Package.
+   Package ID contoh: io.github.irvanza99.scannerljk ; App name: Scanner LJK
+3. Unduh ZIP hasilnya:
+   - *.apk  -> dipasang/dibagikan ke HP
+   - signing.keystore + signing-key-info.txt -> SIMPAN, untuk APK versi berikutnya
+   - assetlinks.json
+4. File assetlinks.json ditaruh di repository ALAMAT UTAMA
+   (irvanza99.github.io) dengan nama: .well-known/assetlinks.json
+   Satu file itu bisa berisi beberapa aplikasi (APK) sekaligus.
+5. Kirim .apk ke HP, buka, izinkan "Instal dari sumber tidak dikenal", Instal.
+
+
+C. PEMBARUAN
+Cukup ganti index.html (dan sw.js) di repository scanner-ljk.
+HP dan APK ikut terbarui saat online.
